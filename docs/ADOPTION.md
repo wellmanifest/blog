@@ -1,0 +1,10 @@
+# Blog standard: adoption work still to do
+
+The current standard is a candidate editorial contract. `blog.policy` is inert Policy DSL; parser success and the illustrative fixture checker do not validate a real article or authorize publication. The list in [TODO.md](../TODO.md) tracks the following work; no item below is represented as completed.
+
+1. Restore trustworthy CI for the documentation-only repository using the managed upstream route in [new-project issue 775](https://github.com/wellmanifest/new-project/issues/775). Verify the published fix and the actual governance and remote-lifecycle results; do not alter managed hashes or treat a job that did not run as a pass.
+2. Obtain independent validation for the exact standard revision, including the separate Validator App secret-scanner parity that local `wellman check` could not verify. A human owner merged PR 1; that merge is not a substitute for independent validation evidence.
+3. For each adopting blog, record an owner, audience, site-specific requirements, correction contact, review responsibilities and publication authority. Review the [standard](BLOG_STANDARD.md) and its conditional rules against the site's actual capabilities. Do not mark the site compliant based only on the existence of the policy.
+4. Exercise the process on a real draft with an accountable reviewer: map material claims to sources, verify timestamps and quotations, document rights and accessibility, check responsive rendering and sharing behavior, and bind the observations to the reviewed revision. Record failures and unresolved uncertainty.
+5. If an automated evaluator is needed, specify and implement it separately. It must parse and validate Policy DSL IR, bind every symbol and directive explicitly, fail closed for absent or stale evidence, and keep editorial review and effect authorization independent. Include positive and negative integration tests; the existing fixture script is illustrative only.
+6. Assign a maintainer and a review cadence for updates and correction requests. Keep the published correction procedure and contact information accurate for each adopter.
