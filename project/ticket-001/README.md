@@ -1,38 +1,14 @@
-# Ticket 001: Define evidence based blog editorial standard and Policy DSL
+# Ticket 001: Evidence-based blog standard
 
-- **ID**: ticket-001
-- **Owner**: unresolved:human
 - **Status**: IN_PROGRESS
 - **Workflow state**: EDIT
-- **Created**: 2026-12-16
+- **Workstream**: integration
 
-## Goal and scope
+## Goal
 
-To be completed from human-owned input.
+Define a reusable editorial standard derived from the prototypowanie.pl publishing experience and express new-article rules as inert Policy DSL. Session execution authorization comes from the user's request to develop the standard.
 
 ## Acceptance criteria
 
-- [ ] AC-01: Scope is approved by a human owner.
-
-## Tracking boundary
-
-This directory contains the minimal reviewed intent. Optional participant prose
-and raw command logs are not required delivery output.
-
-<!-- ticket-radar:start -->
-## Ticket Radar
-
-Initial planned-scope estimate; advisory only, not execution or merge approval.
-
-| Measure | Initial assessment |
-| --- | --- |
-| Impact score | 48/100 |
-| Complexity | M |
-| Estimated effort | 44 min |
-| Planning budget | 30 min |
-| Split recommended | yes |
-
-Diagnostics: RADAR-ACCEPTANCE-MISSING, RADAR-BUDGET-EXCEEDED.
-<!-- ticket-radar:end -->
-
-SESSION_EXECUTION_AUTHORIZATION: explicit new-repository seed request; no product implementation before the real baseline.
+- [ ] AC-01: Publishable specification and valid Policy DSL profile with explicit input, applicability and evidence semantics.
+- [ ] AC-02: Positive and negative examples exercise key checks; editorial judgments and execution authority remain separate.

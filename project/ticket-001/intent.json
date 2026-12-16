@@ -20,5 +20,71 @@
   "stacks": [],
   "dependsOn": [],
   "conflictsWith": [],
-  "integrationTicket": null
+  "integrationTicket": null,
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/policy-dsl",
+      "wellmanifest/new-project"
+    ]
+  },
+  "delivery": {
+    "acceptedBaseSha": "b0be87291d05f14f602d6fd179124de32016eeee",
+    "targetBranch": "main",
+    "outcome": "Define an evidence-based reusable blog standard with inert Policy DSL profile and conformance examples",
+    "nonGoals": [
+      "Publish blog posts or change WordPress",
+      "Claim that syntax validation proves editorial compliance",
+      "Grant publication authority through policy"
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 90,
+    "budgets": {
+      "maxImplementationFiles": 6,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Normative prose with portable declarative Policy DSL and explicit evidence semantics; no policy executor.",
+      "components": [
+        {
+          "name": "editorial standard",
+          "paths": [
+            "docs/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Declare inert editorial policy profile"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket changes."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -B .governance/policy_dsl_check.py validate docs/blog.policy"
+        ],
+        "evidence": "Policy DSL parser accepts the complete profile."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -B docs/check_examples.py"
+        ],
+        "evidence": "Positive and negative evidence fixtures demonstrate documented editorial checks."
+      }
+    ]
+  }
 }

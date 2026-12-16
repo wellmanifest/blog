@@ -1,0 +1,33 @@
+{
+  "schema": "wellmanifest.blog/example-evidence/v1",
+  "examples": [
+    {
+      "name": "reviewed sourced tutorial",
+      "present": ["factual_claims", "time_sensitive_claims", "visuals", "animation"],
+      "evidence": ["claim_source_map", "as_of_date", "visual_rights", "alt_text", "animation_controls", "reduced_motion", "editorial_review", "publisher_authority"],
+      "expected": "eligible_for_independent_review",
+      "explanation": "Illustrative evidence only; it is not proof that the content is true or that publication has occurred."
+    },
+    {
+      "name": "quote with missing source",
+      "present": ["factual_claims", "quotations"],
+      "evidence": ["editorial_review", "publisher_authority"],
+      "expected": "blocked",
+      "explanation": "A quote requires an exact attributable source and a correction route."
+    },
+    {
+      "name": "animation without pause",
+      "present": ["visuals", "animation"],
+      "evidence": ["visual_rights", "alt_text", "reduced_motion", "editorial_review", "publisher_authority"],
+      "expected": "blocked",
+      "explanation": "Motion is present but no evidence of an accessible pause control is recorded."
+    },
+    {
+      "name": "unsourced benchmark",
+      "present": ["factual_claims", "comparison"],
+      "evidence": ["editorial_review", "publisher_authority"],
+      "expected": "blocked",
+      "explanation": "A comparison requires claim sources, method, scope and limits."
+    }
+  ]
+}
