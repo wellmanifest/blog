@@ -81,7 +81,32 @@ class BlogDockuriManifestTests(unittest.TestCase):
         self.assertEqual(op["runtimeRef"], "docs/check_examples.py:check_examples")
         self.assertEqual(op["inputSchema"]["type"], "object")
         self.assertIs(op["inputSchema"]["additionalProperties"], False)
-        self.assertEqual(op["outputSchema"], {"type": "array"})
+        self._assert_closed_schema(op["outputSchema"], op["id"])
+
+    def _assert_closed_schema(self, schema: dict, ctx: str) -> None:
+        self.assertIsInstance(schema, dict, ctx)
+        if "anyOf" in schema:
+            self.assertTrue(schema["anyOf"], ctx)
+            for branch in schema["anyOf"]:
+                self._assert_closed_schema(branch, ctx)
+            return
+        stype = schema.get("type")
+        if stype == "object":
+            ap = schema.get("additionalProperties")
+            if ap is False:
+                props = schema.get("properties")
+                self.assertIsInstance(props, dict, ctx)
+                for key, sub in props.items():
+                    self._assert_closed_schema(sub, f"{ctx}.{key}")
+            else:
+                self.assertIsInstance(ap, dict, ctx)
+                self.assertIn("type", ap, ctx)
+        elif stype == "array":
+            items = schema.get("items")
+            self.assertIsInstance(items, dict, ctx)
+            self._assert_closed_schema(items, f"{ctx}[]")
+        else:
+            self.assertIn("type", schema, ctx)
 
     def test_runtime_ref_resolves_matches_signature_and_invokes(self) -> None:
         manifest = _load_strict(MANIFEST_PATH)
@@ -98,6 +123,10 @@ class BlogDockuriManifestTests(unittest.TestCase):
         rows = target()
         self.assertIsInstance(rows, list)
         self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertEqual(set(row.keys()), {"name", "status"})
+            self.assertIsInstance(row["name"], str)
+            self.assertIn(row["status"], {"eligible_for_independent_review", "blocked"})
         statuses = [row["status"] for row in rows]
         self.assertEqual(statuses.count("eligible_for_independent_review"), 1)
         self.assertEqual(statuses.count("blocked"), 3)
