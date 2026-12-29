@@ -1,0 +1,29 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-blog",
+  "repository": "https://github.com/wellmanifest/blog",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "blog_check_examples",
+      "name": "blog_check_examples",
+      "uri": "proc://wellmanifest-blog/examples/check/v1",
+      "desc": "Check illustrative blog fixture evidence read-only without acting as a Policy DSL evaluator.",
+      "effects": ["read"],
+      "runtimeRef": "docs/check_examples.py:check_examples",
+      "tags": ["blog", "examples", "validate", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "path": {"type": ["string", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    }
+  ]
+}

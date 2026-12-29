@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-005",
+  "summary": "Expose check_examples() and add closed read-only operations/dockuri.json manifest",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-005/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/check_examples.py",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "d6cd0c1de345b7e1bc7797a0ab23cdb7935f9975",
+    "targetBranch": "main",
+    "outcome": "Expose reusable check_examples() and main() in docs/check_examples.py preserving exact CLI output, add closed read-only operations/dockuri.json declaring blog_check_examples, and add operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Do not modify docs/examples.json or editorial standard prose",
+      "No runtime dependency additions"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Register docs/check_examples.py:check_examples under proc://wellmanifest-blog/examples/check/v1 as a read-only catalog entry with grants_execution_authority=false.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "docs/check_examples.py",
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check docs/check_examples.py operations/test_dockuri_manifest.py",
+          "python3 -B docs/check_examples.py",
+          "python3 -B -m unittest discover -s operations -q"
+        ],
+        "evidence": "project/ticket-005/README.md"
+      }
+    ]
+  }
+}
